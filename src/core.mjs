@@ -117,3 +117,11 @@ export const VERDICT = {
   some: ['Some warning signs', 'It may be real, but check it another way before you do anything.'],
   none: ['No known warning signs found', 'That doesn’t mean it is safe. New scams look different. If it wants money, a code or a login, check it another way.'],
 }
+
+/** A short note to send to somebody who asked “is this real?”. Links are broken up, so nobody can tap them by accident. */
+export function explain(r) {
+  if (r.verdict === 'empty') return ''
+  const [title, what] = VERDICT[r.verdict]
+  const flat = s => r.links.reduce((t, l) => t.replaceAll(l.owner, l.owner.replaceAll('.', ' (dot) ')), s)
+  return [`About that message: ${title.toLowerCase()}. ${what}`, ...r.signs.slice(0, 5).map(s => `- ${flat(s.title)}. ${flat(s.detail)}`), 'Checked with alithm.dev/scam-check'].join('\n\n')
+}

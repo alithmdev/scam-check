@@ -205,6 +205,14 @@ const VERDICT = {
   some: ['Some warning signs', 'It may be real, but check it another way before you do anything.'],
   none: ['No known warning signs found', 'That doesn’t mean it is safe. New scams look different. If it wants money, a code or a login, check it another way.'],
 }
+
+/** A short note to send to somebody who asked “is this real?”. Links are broken up, so nobody can tap them by accident. */
+function explain(r) {
+  if (r.verdict === 'empty') return ''
+  const [title, what] = VERDICT[r.verdict]
+  const flat = s => r.links.reduce((t, l) => t.replaceAll(l.owner, l.owner.replaceAll('.', ' (dot) ')), s)
+  return [`About that message: ${title.toLowerCase()}. ${what}`, ...r.signs.slice(0, 5).map(s => `- ${flat(s.title)}. ${flat(s.detail)}`), 'Checked with alithm.dev/scam-check'].join('\n\n')
+}
 const $ = id => document.getElementById(id)
 const el = (tag, words, cls) => { const e = document.createElement(tag); if (words) e.textContent = words; if (cls) e.className = cls; return e }
 const EXAMPLE = 'USPS: Your package is on hold due to an incomplete address. Please confirm within 12 hours: https://usps.com-trackhelp.top/us (Reply Y, then exit and reopen the message to activate the link)'
@@ -218,6 +226,13 @@ function check() {
   top.append(el('p', title, `big ${COLOUR[r.verdict]}`), el('p', what))
   out.append(el('p', '', 'quiet'), top)
   for (const s of r.signs) { const box = el('div', '', 'hit'); box.append(el('h3', s.title), el('p', s.detail)); out.append(box) }
+  if (r.signs.length) {
+    const row = el('div', '', 'row'), b = el('button', 'Copy this for family'); b.type = 'button'
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(explain(r)); b.textContent = 'Copied. Paste it to them' } catch { b.textContent = 'Your browser didn’t allow copying' }
+    })
+    row.append(b); top.append(row)
+  }
   if (r.links.length) {
     const box = el('div', '', 'hit')
     box.append(el('h3', r.links.length === 1 ? 'Who the link belongs to' : 'Who the links belong to'))

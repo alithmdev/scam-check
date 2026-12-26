@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { checkMessage, findLinks, ownerOf, VERDICT } from '../src/core.mjs'
+import { checkMessage, findLinks, ownerOf, VERDICT, explain } from '../src/core.mjs'
 
 // Every message here is made up, after the patterns that consumer offices describe.
 const SCAMS = {
@@ -66,4 +66,11 @@ test('invisible letters don’t hide words', () => assert.equal(checkMessage('bu
 test('empty and odd input', { timeout: 5000 }, () => {
   assert.equal(checkMessage('  ').verdict, 'empty')
   for (const s of [null, undefined, 'a.'.repeat(10000), 'pay '.repeat(5000), 'charged '.repeat(2500), '@'.repeat(20000), 'https://' + 'a'.repeat(20000), 'recorded '.repeat(2500), 'account '.repeat(2500)]) checkMessage(s)
+})
+test('the note for family explains it, and has no link to tap', () => {
+  const note = explain(checkMessage('USPS: Your package is on hold. Confirm within 12 hours: https://usps.com-trackhelp.top/us'))
+  assert.match(note, /strong signs of a scam/)
+  assert.match(note, /com-trackhelp \(dot\) top/)
+  assert.doesNotMatch(note, /trackhelp\.top|https?:/)
+  assert.equal(explain(checkMessage('')), '')
 })

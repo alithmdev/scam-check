@@ -17,6 +17,8 @@ People in the US reported losing [$470 million to text scams in 2024](https://ww
 - Gift cards, crypto, security codes, remote control apps, secrecy, threats, prizes, easy jobs, “hi mom, new number”
 - Hurry, unpaid tolls, stuck packages, locked accounts
 
+“Copy this for family” writes a short note you can send to whoever asked you. The bad link is broken up in it, so nobody taps it by accident.
+
 ## What it can’t do
 
 It never says a message is safe. New tricks can get past it, and a real company can write a clumsy message. It knows English patterns and mostly US and UK names. When money, a code or a login is involved, open the company’s own app or call a number you already have.
