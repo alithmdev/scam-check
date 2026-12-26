@@ -18,7 +18,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
-        tool: [scam-check, cancel-by, site-check, fake-green]
+        tool: [scam-check, cancel-by, forever-qr, site-check, fake-green]
     steps:
       - uses: actions/setup-node@v5
         with:
