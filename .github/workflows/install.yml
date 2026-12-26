@@ -1,0 +1,26 @@
+name: The commands install from GitHub
+
+on:
+  push:
+    paths: [.github/workflows/install.yml]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    name: ${{ matrix.tool }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        tool: [scam-check, cancel-by, site-check, fake-green]
+    steps:
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npx --yes github:alithmdev/${{ matrix.tool }} --help
