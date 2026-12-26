@@ -25,6 +25,14 @@ const SCAMS = {
   'hidden': 'See https://paypal.com@login-check.click/a',
   'broken link': 'Your Netflix account is suspended, go to hxxps://netflix-billing[.]support',
 }
+Object.assign(SCAMS, {
+  'the wrong number with daily gains': 'Hi! Sorry wrong number, I thought you were Mark. Anyway you seem nice! My uncle taught me a guaranteed USDT strategy making 18% daily. Download our app and deposit $500 to start.',
+  'a flat nobody can show': 'The 2BR apartment is yours for $950/mo! I am out of the country on missionary work so I cannot show it inside, just wire the $950 security deposit today and I will FedEx you the keys.',
+  'a code sent by mistake': 'Hey, I accidentally sent a 6-digit Google Voice code to your number because our numbers are one digit off.',
+  'a code with a line in it': 'Can you text me that 6-digit code real quick?',
+  'love from an oil rig': 'My love, I am ready to fly home from the oil rig, but I am stuck. Please send $2,500 in Bitcoin.',
+  'a prize with a fee': 'CONGRATULATIONS! Your number won $250,000 in the lottery. Pay the $99 processing fee at http://winner-claim.ru',
+})
 for (const [name, text] of Object.entries(SCAMS)) test(`scam: ${name}`, () => { const r = checkMessage(text); assert.equal(r.verdict, 'strong', JSON.stringify(r.signs.map(s => s.id))) })
 
 const REAL = {
@@ -41,6 +49,12 @@ const REAL = {
   'an email': 'Write to joe@smithauto.com or call me',
   'a school': 'School is closed tomorrow because of the weather.',
 }
+Object.assign(REAL, {
+  'a gate code': 'Almost there, can you send me the gate code?', 'a zip code': 'What’s the address again? Text me the zip code too',
+  'a friendly hello': 'Hello friend, this is a normal message.', 'a sale': 'This weekend only: 20% off daily deals at the bakery.', 'an honest wrong number': 'Sorry, wrong number!',
+  'a landlord': 'Hi, the apartment is free from March 1. You can see it on Saturday at 11. The deposit is one month of rent.',
+  'a son abroad': 'Landed! I’m abroad until Friday, the house keys are with Dana.', 'a raffle': 'You’re the winner of our school raffle! Pick up the basket at the front desk.',
+})
 for (const [name, text] of Object.entries(REAL)) test(`real: ${name}`, () => { const r = checkMessage(text); assert.equal(r.verdict, 'none', JSON.stringify(r.signs)) })
 
 test('a real warning from a real bank is not called a strong sign', () => {

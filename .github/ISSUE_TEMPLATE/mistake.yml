@@ -1,0 +1,15 @@
+name: It got something wrong
+description: Two short questions. Everybody can read what you write here.
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: "What did you paste? Leave out names, numbers and codes"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "What did it say, and what should it have said?"
+    validations:
+      required: true
