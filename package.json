@@ -1,0 +1,43 @@
+{
+  "name": "scam-check",
+  "version": "0.1.0",
+  "description": "Paste a text message, email or link and see the warning signs of a scam in plain words. Runs on your device, nothing is uploaded.",
+  "license": "MIT",
+  "author": "Ali Ibrahim (https://alithm.dev)",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "scam-check": "bin/scam-check.mjs"
+  },
+  "exports": "./src/core.mjs",
+  "files": [
+    "src",
+    "index.html",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "bin"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.mjs"
+  },
+  "keywords": [
+    "scam",
+    "phishing",
+    "smishing",
+    "scam-detector",
+    "security",
+    "privacy",
+    "sms",
+    "offline"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alithmdev/scam-check.git"
+  },
+  "homepage": "https://alithm.dev/scam-check"
+}
