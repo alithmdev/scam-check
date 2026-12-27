@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## 0.2.0, December 28, 2026
+
+Fifteen new signs, such as jury duty, a suspended license, a check with too much money, "your computer has a virus" and wrong number chats. Normal messages with the same words stay quiet.
 
 New look: the scene on top, one clear box for what you put in, and it stays readable with a dark mode add-on.
 

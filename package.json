@@ -1,6 +1,6 @@
 {
   "name": "scam-check",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Paste a text message, email or link and see the warning signs of a scam in plain words. Runs on your device, nothing is uploaded.",
   "license": "MIT",
   "author": "Ali Ibrahim (https://alithm.dev)",
