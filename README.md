@@ -4,7 +4,7 @@
 
 Paste a text, email or link you got. It names the warning signs in plain words and shows who the link really belongs to. It runs on your device. Your message isn’t uploaded, no link gets opened, and there is no AI behind it.
 
-<img src="docs/phone.png" width="300" alt="Scam Check on a phone, showing strong signs of a scam for a fake package text">
+<img src="docs/phone.png" width="300" alt="Scam Check on a phone, showing strong signs of a scam for a fake PayPal text">
 
 ## Why
 

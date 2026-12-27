@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+New look: the scene on top, one clear box for what you put in, and it stays readable with a dark mode add-on.
+
 New signs: daily gains, homes nobody can show, codes sent by mistake, prizes with a fee, money for someone far away. A gate code or zip code is fine.
 
 ## 0.1.0, December 26, 2026
